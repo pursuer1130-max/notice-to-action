@@ -16,6 +16,8 @@
 
 ## Test the forecast
 
+See the [six paired model responses and scoring key](tests/comparison.md) for a limited check of the original instructions. They do not measure the forecast outcome.
+
 This is a proposal. No human outcomes have been measured. By the end of 2028, the prediction is a gain of at least **10 percentage points** in correct next steps within five minutes over a plain explanation from the same model, with no observed increase in any of three specified harms.
 
 1. Prepare unseen fictional notices in Chinese, English, Spanish, Arabic, French and Hindi. Have bilingual reviewers check local wording and define acceptable actions, evidence and harmful choices before testing. Include both familiar and unfamiliar languages, limited connectivity, screen readers and cases requiring no action. Use mock destinations and invented data only.

@@ -1,6 +1,7 @@
 # Keep working copies of notices and rendered cards on your device.
 private/
 *.html
+!skills/notice-to-action/assets/desk-card.html
 *.pdf
 *.jpeg
 *.jpg

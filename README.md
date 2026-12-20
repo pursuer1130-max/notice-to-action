@@ -8,6 +8,8 @@
 
 ## 中文上手
 
+**身边没有 AI 也能用。** 在 [GitHub 问询卡页面](skills/notice-to-action/assets/desk-card.html) 点击下载原始文件，或直接解压上面的 ZIP，打开 `assets/desk-card.html`。选择自己和工作人员的语言，点一句话就能放大给对方看。可打印后手写答复。卡片只提供六个常用问题，不会解读个人通知。无需登录、联网或填写资料。
+
 **不用安装也能试。** 把[短提示词](START.md)复制到你用的 AI 里，再粘贴已遮掉姓名、证件号、住址、二维码和验证码的文字。支持读图的模型也可以看打码截图。请勿把私人通知发到公开的 GitHub Issue。
 
 **在 Codex 中使用。** 解压上方的 ZIP，把里面的 `notice-to-action` 文件夹复制到项目的 `.agents/skills/` 下。确认路径是 `.agents/skills/notice-to-action/SKILL.md`。打开项目，试试下面的虚构案例。
@@ -23,6 +25,8 @@
 保留截图和学校的书面答复。如果今天没有回复，尽快通过平时联系学校的渠道追问。要带走纸质版，可以再说“请做成可打印的行动卡”。
 
 ## Quick start
+
+**No AI account needed for the [bilingual question sheet](skills/notice-to-action/assets/desk-card.html).** Download the raw HTML or open `assets/desk-card.html` from the extracted ZIP in a browser. Select your language and the staff member's, then tap a question to enlarge it or print the whole sheet. It has six fixed questions in Chinese, English, Spanish, French, Arabic and Hindi. It works offline and doesn't read documents. Without JavaScript the Chinese–English list remains available.
 
 Copy a [short prompt](START.md) into a chat or install the whole [skill folder](skills/notice-to-action) under `.agents/skills/` in a Codex project. For all projects, use `~/.agents/skills/`. See [OpenAI’s skill guide](https://developers.openai.com/codex/skills).
 
@@ -41,3 +45,5 @@ Run the offline tests from the repository root. They test the renderer. Check th
 ```sh
 python -m unittest discover -s tests -v
 ```
+
+[六道模拟题的逐项对照 / Paired examples](tests/comparison.md) · [MIT License](LICENSE) © 2026 pursuer1130-max

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>办事问询卡</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#101416;--teal:#00685c;--line:#b7c0bf;--scale:min(1vw,14.48px)}
+body {margin:0;background:#eef3f1;color:var(--ink);font:1rem/1.45 "Segoe UI","Microsoft YaHei",Arial,sans-serif}
+main {background:#fff;max-width:1324px;width:91.5%;margin:calc(2.7 * var(--scale)) auto;
+  padding:calc(2.2 * var(--scale)) calc(3.2 * var(--scale)) calc(3.6 * var(--scale));
+  border-top:clamp(6px,.77vw,11px) solid var(--teal);box-shadow:0 5px 18px #0b3d382b}
+h1, p, h2 {margin:0;overflow-wrap:anywhere}
+header {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+h1 {font-size:clamp(2rem,5.44vw,4.92rem);line-height:1.24;font-weight:800;letter-spacing:.04em}
+:not(:lang(zh)) > header h1 {font-size:clamp(1.8rem,4vw,3.9rem);letter-spacing:normal}
+button, select {color:inherit;font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible {outline:3px solid #1656b7;outline-offset:3px}
+svg {height:1.33em;width:1.33em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.action {display:flex;gap:.72em;align-items:center;justify-content:center;border:0;
+  font-size:clamp(1.05rem,2.28vw,2.08rem);font-weight:700;color:#fff;background:var(--teal);
+  padding:.37em 1.4em;border-radius:.25em}
+.action:hover {background:#004c44}
+#hint {font-size:clamp(1rem,2.24vw,2.05rem);margin-top:.18em;color:#585f60;font-weight:600}
+.controls {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.06fr);align-items:end;
+  gap:calc(3 * var(--scale));margin:calc(2.67 * var(--scale)) 0 calc(2.1 * var(--scale));
+  font-size:clamp(1.05rem,2.06vw,1.9rem);font-weight:700}
+label {display:flex;align-items:center;gap:1em;min-width:0}
+label > span:first-child {flex:none}
+.menu {display:grid;position:relative;flex:1;min-width:0}
+select,#swap {appearance:none;border:1.6px solid #768180;background:#fff;border-radius:.26em;height:2.17em}
+select {width:100%;min-width:0;padding-inline:.82em 2em;font-weight:600}
+.menu svg {pointer-events:none;position:absolute;inset-inline-end:.58em;top:50%;transform:translateY(-50%);width:1.13em}
+#swap {display:grid;place-items:center;color:var(--teal);min-width:46px;width:2.5em}
+.row {display:grid;grid-template-columns:6.5% 36.5% 57%;align-items:center;text-align:start;
+  width:100%;border:0;border-bottom:1.35px solid var(--line);background:#fff;
+  font-size:clamp(1.125rem,2.25vw,2.05rem);line-height:1.4;padding:.515em 0}
+.row span {overflow-wrap:anywhere;text-align:start}
+.number {color:var(--teal);font-weight:800;justify-self:start;font-variant-numeric:tabular-nums}
+.reader {font-weight:700;padding-inline-end:.62em}
+.staff {font-weight:400}
+@media screen and (min-width:951px) {
+  .staff:lang(en) {font-size:.96em;letter-spacing:-.015em}
+  h1:lang(zh) {font-size:min(5.65vw,5.11rem);line-height:1.12}
+  #hint:lang(zh) {letter-spacing:.05em}
+  label:lang(zh) {letter-spacing:.04em}
+  .controls {margin-top:calc(2.8 * var(--scale))}
+}
+.row:hover,.row:focus-visible,select:hover,#swap:hover {background:#eff9f6}
+.row:active {background:#dbefe9}
+footer {margin-top:calc(2.42 * var(--scale));font-size:clamp(1.05rem,2.07vw,1.9rem);
+  font-weight:700;padding-bottom:.45em;border-bottom:1.5px solid #7d8786}
+main::after {content:"";display:block;height:clamp(2rem,3.65vw,3.4rem);border-bottom:1.5px solid #7d8786}
+dialog {width:min(92%,56rem);padding:clamp(1.45rem,4vw,3.5rem);border:0;border-top:8px solid var(--teal);
+  max-height:90vh;box-shadow:0 6px 32px #09201f45;color:var(--ink)}
+dialog::backdrop {background:#09221ecc}
+dialog h2 {font-size:clamp(2rem,5vw,4.2rem);line-height:1.28}
+dialog p {font-size:clamp(1.125rem,2vw,1.8rem);margin:1.35rem 0 2.25rem;color:#465956}
+dialog button.action {margin-inline-start:auto;font-size:1.15rem}
+@media screen and (max-width:950px) {
+  .controls {gap:1rem;margin:1.55rem 0 1rem}
+  label {display:grid;gap:.35em}
+  .row {padding:.8em 0}
+}
+@media screen and (max-width:700px) {
+  main {width:100%;margin:0;min-height:100vh;box-shadow:none;padding:1.35rem 1.12rem}
+  h1 {font-size:clamp(1.55rem,7.4vw,2.6rem)}
+  .action {padding:.5rem .8rem;font-size:1rem;gap:.4em}
+  header {gap:.5rem}
+  .controls {gap:.46rem;font-size:1rem;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  #hint {margin-top:.65rem}
+  select {padding-inline:.5em 1.4em}
+  .menu svg {width:1em;inset-inline-end:.3em}
+  #swap {width:44px;min-width:44px}
+  .row {grid-template-columns:2.05rem 1fr;gap:.27rem 0;font-size:1.18rem}
+  .staff {grid-column:2;font-size:1.06rem;color:#34484a}
+  .reader {padding:0}
+  footer {margin-top:1.6rem}
+}
+@media screen and (max-width:359px) {
+  .controls {grid-template-columns:minmax(0,1fr) auto}
+  #swap {grid-column:2;grid-row:1/3;align-self:center}
+  label {display:flex;flex-wrap:wrap;gap:.45rem}
+  .menu {min-width:7.1rem}
+  .action svg {display:none}
+}
+@page {margin:15mm}
+@media print {
+  body {background:white;color:#000}
+  main {margin:0;padding:6mm 0 0;width:auto;box-shadow:none;border-top-width:2mm;min-height:0}
+  h1, :not(:lang(zh)) > header h1 {font-size:24pt}
+  .controls,#hint,.action,dialog,dialog[open] {display:none!important}
+  dialog::backdrop {background:none}
+  header {margin-bottom:5mm}
+  .row {font-size:13pt;line-height:1.4;padding:4.2mm 0;grid-template-columns:7% 46% 47%;break-inside:avoid}
+  footer {margin-top:8mm;font-size:14pt;padding-bottom:7mm}
+  main::after {height:13mm}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>办事问询卡</h1>
+    <button class="action" id="print" type="button">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx=".7"/><path d="M18 11h.2"/></svg>
+      <span>打印</span>
+    </button>
+  </header>
+  <p id="hint">选好两种语言，点一句话给工作人员看。</p>
+  <div class="controls">
+    <label><span id="from">我的语言</span><span class="menu"><select id="reader"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></label>
+    <button type="button" id="swap" aria-label="交换语言"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18l-4-4m4 16H3l4 4M21 6l-4 4M3 18l4-4"/></svg></button>
+    <label><span id="to">对方的语言</span><span class="menu"><select id="staff"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></label>
+  </div>
+  <section id="rows"></section>
+  <noscript>
+    <style>.controls,#hint,#print{display:none}</style>
+    <ol>
+      <li>我现在需要做什么？ What do I need to do now?</li>
+      <li>您收到我的材料了吗？ Have you received my documents?</li>
+      <li>请写下截止日期和时间。 Please write down the deadline, including the time.</li>
+      <li>还缺哪些材料？ Which documents are still missing?</li>
+      <li>我可以线下办理吗？ Can I do this in person?</li>
+      <li>可以给我一张回执吗？ Can I have a receipt?</li>
+    </ol>
+  </noscript>
+  <footer><bdi id="response">答复</bdi> / <bdi id="answer" lang="en">Reply</bdi></footer>
+</main>
+<dialog aria-labelledby="large">
+  <h2 id="large"></h2>
+  <p id="small"></p>
+  <button type="button" class="action" id="close"></button>
+</dialog>
+<script>
+"use strict";
+const languages = {
+  "zh-Hans": {
+    name:"简体中文", title:"办事问询卡", hint:"选好两种语言，点一句话给工作人员看。",
+    from:"我的语言", to:"对方的语言", swap:"交换语言", print:"打印", close:"返回", reply:"答复",
+    lines:["我现在需要做什么？","您收到我的材料了吗？","请写下截止日期和时间。","还缺哪些材料？","我可以线下办理吗？","可以给我一张回执吗？"]
+  },
+  en: {
+    name:"English", title:"Questions for staff", hint:"Choose two languages. Tap a question to show it to staff.",
+    from:"My language", to:"Staff language", swap:"Swap languages", print:"Print", close:"Back", reply:"Reply",
+    lines:["What do I need to do now?","Have you received my documents?","Please write down the deadline, including the time.","Which documents are still missing?","Can I do this in person?","Can I have a receipt?"]
+  },
+  es: {
+    name:"Español", title:"Preguntas para el personal", hint:"Elige dos idiomas. Toca una pregunta para mostrarla al personal.",
+    from:"Mi idioma", to:"Idioma del personal", swap:"Intercambiar idiomas", print:"Imprimir", close:"Volver", reply:"Respuesta",
+    lines:["¿Qué debo hacer ahora?","¿Han recibido mis documentos?","Por favor, anote la fecha y la hora límite.","¿Qué documentos faltan?","¿Puedo hacer este trámite en persona?","¿Me puede dar un comprobante de recepción?"]
+  },
+  fr: {
+    name:"Français", title:"Questions à l’accueil", hint:"Choisissez deux langues. Touchez une question pour la montrer au personnel.",
+    from:"Ma langue", to:"Langue du personnel", swap:"Inverser les langues", print:"Imprimer", close:"Retour", reply:"Réponse",
+    lines:["Que dois-je faire maintenant ?","Avez-vous reçu mes documents ?","Pouvez-vous noter la date et l’heure limites ?","Quels documents manquent encore ?","Puis-je faire cette démarche sur place ?","Puis-je avoir un accusé de réception ?"]
+  },
+  ar: {
+    name:"العربية", title:"أسئلة للموظف", hint:"اختر لغتين واضغط على سؤال لعرضه على الموظف.",
+    from:"لغتي", to:"لغة الموظف", swap:"تبديل اللغتين", print:"طباعة", close:"رجوع", reply:"الرد",
+    lines:["ماذا عليّ أن أفعل الآن؟","هل استلمتم مستنداتي؟","يرجى كتابة آخر موعد مع تحديد التاريخ والوقت.","ما المستندات التي لا تزال ناقصة؟","هل يمكنني إتمام هذه المعاملة حضوريًا؟","هل يمكنني الحصول على إيصال استلام؟"]
+  },
+  hi: {
+    name:"हिन्दी", title:"कर्मचारी से पूछने के लिए सवाल", hint:"दो भाषाएँ चुनें। कर्मचारी को दिखाने के लिए किसी सवाल पर टैप करें।",
+    from:"मेरी भाषा", to:"कर्मचारी की भाषा", swap:"भाषाएँ बदलें", print:"प्रिंट करें", close:"वापस जाएँ", reply:"जवाब",
+    lines:["मुझे अब क्या करना है?","क्या आपको मेरे दस्तावेज़ मिल गए हैं?","कृपया आख़िरी तारीख और समय लिख दें।","कौन से दस्तावेज़ अभी बाकी हैं?","क्या मैं यह काम यहाँ आकर करवा सकता या सकती हूँ?","क्या मुझे जमा करने की रसीद मिल सकती है?"]
+  }
+};
+const byId = id => document.getElementById(id);
+const mine = byId("reader"), theirs = byId("staff"), dialog = document.querySelector("dialog");
+function setText(el, text, code) {
+  el.textContent = text;
+  el.lang = code;
+  el.dir = code === "ar" ? "rtl" : "ltr";
+}
+for (const select of [mine, theirs]) {
+  for (const [code, data] of Object.entries(languages)) {
+    const opt = new Option(data.name,code);
+    opt.lang = code;
+    opt.dir = "auto";
+    select.add(opt);
+  }
+}
+function show(i) {
+  setText(byId("large"),languages[theirs.value].lines[i],theirs.value);
+  setText(byId("small"),languages[mine.value].lines[i],mine.value);
+  dialog.showModal();
+}
+function render() {
+  const a = mine.value, b = theirs.value, left = languages[a], right = languages[b];
+  document.documentElement.lang = a;
+  document.documentElement.dir = a === "ar" ? "rtl" : "ltr";
+  document.title = document.querySelector("h1").textContent = left.title;
+  for (const id of ["hint","from","to","close"]) byId(id).textContent = left[id];
+  byId("print").querySelector("span").textContent = left.print;
+  byId("swap").setAttribute("aria-label",left.swap);
+  byId("swap").title = left.swap;
+  setText(byId("response"),left.reply,a);
+  setText(byId("answer"),right.reply,b);
+  const list = byId("rows");
+  list.replaceChildren();
+  left.lines.forEach((line,i) => {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "row";
+    row.setAttribute("aria-haspopup","dialog");
+    for (const [style, text, code] of [
+      ["number",String(i+1).padStart(2,"0"),"en"],["reader",line,a],["staff",right.lines[i],b]
+    ]) {
+      const span = document.createElement("span");
+      span.className = style;
+      setText(span,text,code);
+      row.append(span);
+    }
+    row.addEventListener("click",() => show(i));
+    list.append(row);
+  });
+}
+mine.value = "zh-Hans";
+theirs.value = "en";
+mine.onchange = theirs.onchange = render;
+byId("swap").onclick = () => {
+  [mine.value, theirs.value] = [theirs.value, mine.value];
+  render();
+};
+byId("close").onclick = () => dialog.close();
+byId("print").onclick = () => window.print();
+render();
+</script>
+</body>
+</html>
+<!--
+MIT License
+
+Copyright (c) 2026 pursuer1130-max
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
