@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notice to Action · 看懂就能办"
+  short_description: "Turn confusing notices into a safe, checkable next step"
+  default_prompt: "Use $notice-to-action to read this notice in my language, check the deadline, and give me a next step I can take offline."
