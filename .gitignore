@@ -1,0 +1,13 @@
+# Keep working copies of notices and rendered cards on your device.
+private/
+*.html
+*.pdf
+*.jpeg
+*.jpg
+*.png
+*.json
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
