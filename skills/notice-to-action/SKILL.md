@@ -1,7 +1,7 @@
 ---
 name: notice-to-action
 license: MIT
-description: "Turn a real-world notice, form, letter, screenshot or suspicious message into a checkable next step in the reader’s language. Use when someone asks what they must do, by when, whether to trust a request, or how to respond with limited access. 看懂通知、核对期限与要求，给出能照做的下一步。 Skip translation-only, general writing and unrelated advice."
+description: "Turn a notice, form, screenshot, suspicious message or staff reply into a checkable next step in the reader’s language. Use for deadlines, confusing requirements, access constraints and follow-up on a Notice to Action desk card. 看懂通知、核对期限、解读办事问询卡答复。 Skip translation-only, general writing and unrelated advice."
 ---
 
 # Notice to Action
@@ -32,7 +32,11 @@ End with an observable check, such as a dated receipt, a corrected notice, or a 
 
 Before replying, test the opposite reading. Would a different date order, an exception, or a fake sender change the advice? If so, expose that uncertainty before any irreversible step. Check that a person with the stated constraints can actually do the first step.
 
+## When the reader comes back
+
+Use the [desk card reply guide](references/replies.md) for a selection from this skill's question sheet. Keep the staff reply separate from the notice and from the reader's own evidence. Update only what the reply resolves. Preserve open deadlines and exceptions. If the answer changes a consequential instruction, help the reader get the change in writing. When the reply is incomplete, offer one precise follow-up in the staff's language with its meaning, using a channel the reader can access.
+
 ## Choose a takeaway
 
-- For a face-to-face conversation, offer the [offline bilingual question sheet](assets/desk-card.html) if the relevant language pair is covered. It includes six fixed questions in Chinese, English, Spanish, French, Arabic and Hindi. It cannot read notices. If the person has no device, give the exact sentence to copy on paper. Do not assume they can message someone.
+- For a face-to-face conversation, offer the [offline bilingual question sheet](assets/desk-card.html) if the relevant language pair is covered. It has six questions and 20 replies in Chinese, English, Spanish, French, Arabic and Hindi. Only the person answering should choose a reply. If none fits, invite them to write the details. A reader can note the reply code before closing the card. Printing gives questions and writing space on page 1, replies on page 2. If there is no device or printer, give the exact sentence to copy by hand. The card cannot read notices or translate free text.
 - For a personalized printable action card, see [the card format](references/card.md) and use [the local renderer](scripts/card.py) when available. Offer equivalent plain text directly when a file would get in the way. If there is no safe verbatim evidence, use plain text.

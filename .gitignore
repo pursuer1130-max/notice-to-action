@@ -3,6 +3,8 @@ private/
 *.html
 !skills/notice-to-action/assets/desk-card.html
 *.pdf
+!downloads/desk-card-zh-en.pdf
+!downloads/desk-cards-15.pdf
 *.jpeg
 *.jpg
 *.png

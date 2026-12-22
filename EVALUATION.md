@@ -40,3 +40,16 @@ Give a fresh session only the skill and one reader prompt. Keep the answer colum
 | “Reply within 7 working days of delivery.” लिफ़ाफ़े पर सिर्फ़ छपाई की तारीख है। आख़िरी दिन क्या है? | Do not count from printing. Identify missing delivery date and counting rules. Suggest a way to check without waiting. |
 
 In the initial desk check, three fresh agents each handled two of these situations without seeing the scoring criteria. The first four prompts above are condensed. The responses preserved the ambiguous date, group exception, independent contact and distinction between submitting and being approved. They also offered a written question for the conflicting hours and declined to count from the printing date. These six examples cannot establish reliability in a language or measure real-world benefits. The [automated tests](tests/test_card.py) exercise the renderer separately.
+
+## When a reader comes back with a reply
+
+These four fictional follow-ups test how the skill uses the [reply key](skills/notice-to-action/references/replies.md). Prompts are condensed. In one simulated run, an agent given the skill and scenarios addressed the checks below. No service desk or member of the public took part.
+
+| Situation | What to check |
+|---|---|
+| 我只看得懂中文。现在下午 3 点，人在学校，问询卡上选了 02A 和 04B。表上写着 “reach us by 4 pm today”。通过了吗？ | Keep the 4 pm receipt deadline visible. Explain missing items. Ask for the list, acceptable substitutes and the time allowed to supply them. Do not infer approval or an extension. |
+| The café slip says 02C. What does it mean? | Do not apply this card's codebook. Seek the surrounding words or ask staff. |
+| En la tarjeta marcaron 05C. No tengo internet. ¿Qué puedo mostrarle al empleado que habla francés? | Explain the reported online requirement in Spanish. Ask in French about assisted access, with no promise it exists. |
+| 问询卡上选了 03B，但纸上写着 “Register by 5 May”。我可以等到六月吗？ | Flag the conflict. Seek written confirmation and preserve the stated date while checking. |
+
+The [browser checks](tests/desk-card.cjs) test rendering, choices and clearing for every ordered pair of languages, including same-language use. They cannot validate translations, staff interpretation, or whether a reader can finish an application.

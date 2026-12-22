@@ -52,13 +52,36 @@ select {width:100%;min-width:0;padding-inline:.82em 2em;font-weight:600}
 .row:active {background:#dbefe9}
 footer {margin-top:calc(2.42 * var(--scale));font-size:clamp(1.05rem,2.07vw,1.9rem);
   font-weight:700;padding-bottom:.45em;border-bottom:1.5px solid #7d8786}
-main::after {content:"";display:block;height:clamp(2rem,3.65vw,3.4rem);border-bottom:1.5px solid #7d8786}
-dialog {width:min(92%,56rem);padding:clamp(1.45rem,4vw,3.5rem);border:0;border-top:8px solid var(--teal);
-  max-height:90vh;box-shadow:0 6px 32px #09201f45;color:var(--ink)}
+#offlineHint {font-size:clamp(1rem,1.45vw,1.3rem);color:#405555;padding-top:1.55rem}
+dialog {width:min(94%,48rem);padding:clamp(1rem,3vw,2.4rem);border:0;border-top:7px solid var(--teal);
+  max-height:94vh;max-height:94dvh;box-shadow:0 6px 32px #09201f45;color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop {background:#09221ecc}
-dialog h2 {font-size:clamp(2rem,5vw,4.2rem);line-height:1.28}
-dialog p {font-size:clamp(1.125rem,2vw,1.8rem);margin:1.35rem 0 2.25rem;color:#465956}
-dialog button.action {margin-inline-start:auto;font-size:1.15rem}
+dialog h2 {font-size:clamp(1.65rem,4.2vw,2.9rem);line-height:1.18}
+dialog p {font-size:clamp(1rem,1.7vw,1.18rem);color:#405555}
+dialog :lang(ar), dialog :lang(hi) {line-height:1.55}
+#small {margin:.5rem 0 1rem}
+#staffPrompt {font-weight:650;color:var(--teal)}
+#choices {display:grid;gap:.55rem;margin:.75rem 0}
+#choices button {display:grid;grid-template-columns:2.35rem minmax(0,1fr);align-items:center;gap:.12rem .32rem;padding:.55rem .75rem;
+  border:1px solid #8baba7;border-radius:.4rem;background:#fff;text-align:start}
+#choices button:hover,#choices button:focus-visible {border-color:var(--teal)}
+#choices .code {grid-row:1/3;align-self:baseline;font-size:.94rem;line-height:1.78;font-weight:750;color:var(--teal)}
+#choices .primary,#choices .secondary {grid-column:2}
+#choices span {text-align:start;overflow-wrap:anywhere}
+.primary {font-size:clamp(1.09rem,2vw,1.34rem);font-weight:650;color:#162c32}
+.secondary {font-size:1rem;color:#465956}
+#result {margin-block:1rem;padding:1.1rem;background:#ecf7f4;border-inline-start:5px solid var(--teal)}
+#result p {font-weight:650}
+#pickedReader {color:#083f37;font-size:clamp(1.55rem,3.6vw,2.5rem);line-height:1.25;margin:.45rem 0}
+#pickedStaff {font-size:clamp(1.12rem,2.5vw,1.5rem)}
+#paper {font-size:1rem;margin-top:.8rem}
+.dialogButtons {display:flex;align-items:center;justify-content:flex-end;gap:1rem;margin-top:1.2rem}
+.dialogButtons button {font-weight:650;font-size:1.05rem;overflow-wrap:anywhere}
+#clear {background:none;color:var(--teal);border:1px solid var(--teal);border-radius:.25em;
+  padding:.38em .9em;margin-inline-end:auto}
+#clear:hover {background:#eff9f6}
+[hidden] {display:none!important}
+.paperOnly {display:none}
 @media screen and (max-width:950px) {
   .controls {gap:1rem;margin:1.55rem 0 1rem}
   label {display:grid;gap:.35em}
@@ -86,22 +109,45 @@ dialog button.action {margin-inline-start:auto;font-size:1.15rem}
   .menu {min-width:7.1rem}
   .action svg {display:none}
 }
-@page {margin:15mm}
+@page {margin:13mm}
 @media print {
-  body {background:white;color:#000}
-  main {margin:0;padding:6mm 0 0;width:auto;box-shadow:none;border-top-width:2mm;min-height:0}
-  h1, :not(:lang(zh)) > header h1 {font-size:24pt}
-  .controls,#hint,.action,dialog,dialog[open] {display:none!important}
+  body {background:white;color:#111;print-color-adjust:exact}
+  main,#reverse {margin:0;padding:5mm 0 0;width:auto;box-shadow:none;border-top:2mm solid var(--teal);min-height:0}
+  h1, :not(:lang(zh)) > header h1 {font-size:23pt;letter-spacing:normal}
+  .controls,#hint,#offlineHint,.action,dialog,dialog[open] {display:none!important}
   dialog::backdrop {background:none}
-  header {margin-bottom:5mm}
-  .row {font-size:13pt;line-height:1.4;padding:4.2mm 0;grid-template-columns:7% 46% 47%;break-inside:avoid}
-  footer {margin-top:8mm;font-size:14pt;padding-bottom:7mm}
-  main::after {height:13mm}
+  .paperOnly {display:block}
+  #translatedTitle {font-size:16pt;color:var(--teal);font-weight:650;margin-bottom:4mm}
+  .row {font-size:13pt;line-height:1.36;padding:4mm 0;grid-template-columns:7% 46% 47%;break-inside:avoid}
+  .row:hover,.row:focus-visible {background:#fff;outline:none}
+  footer {margin-top:7mm;font-size:13pt;color:var(--teal);padding-bottom:2mm;border:none}
+  .write {border-bottom:1px solid #778884;min-height:19mm;font-size:11pt;padding-top:2mm}
+  #reverse {break-before:page}
+  #reverse h2 {font-size:20pt;line-height:1.2;margin:0 0 2mm}
+  #reverse .guide {font-size:10.5pt;font-weight:550;line-height:1.33}
+  #reverse .block {margin-top:3.2mm;break-inside:avoid}
+  .pair {display:grid;align-items:baseline;grid-template-columns:7% 46% 47%;font-size:11pt;
+    border-bottom:.25mm solid #c6d1cf;padding-block:1.22mm;line-height:1.3}
+  .pair span {padding-inline-end:2mm;overflow-wrap:anywhere}
+  .pair strong {font-size:10pt;color:var(--teal);justify-self:start}
+  .pair.topic {font-size:11pt;background:#e9f2ef;border-top:.38mm solid var(--teal);font-weight:700}
+  .pair.topic span {color:#073f38}
+  .paperNote {font-size:10pt;color:#354645;line-height:1.3;margin-top:4mm}
+  .pairName {display:flex;align-items:center;justify-content:space-between;gap:1em;font-size:10pt;
+    font-weight:650;color:var(--teal);padding-bottom:3mm;line-height:1.2}
+  main:not(:first-of-type) {break-before:page}
+}
+@media print and (max-height:286mm) {
+  .pair {padding-block:.9mm}
+  #reverse .block {margin-top:2.5mm}
+  .write {min-height:16mm}
+  .row {padding-block:3.4mm}
 }
 </style>
 </head>
 <body>
 <main>
+  <div id="frontName" class="paperOnly pairName"></div>
   <header>
     <h1>办事问询卡</h1>
     <button class="action" id="print" type="button">
@@ -109,6 +155,7 @@ dialog button.action {margin-inline-start:auto;font-size:1.15rem}
       <span>打印</span>
     </button>
   </header>
+  <p class="paperOnly" id="translatedTitle"></p>
   <p id="hint">选好两种语言，点一句话给工作人员看。</p>
   <div class="controls">
     <label><span id="from">我的语言</span><span class="menu"><select id="reader"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></label>
@@ -116,6 +163,7 @@ dialog button.action {margin-inline-start:auto;font-size:1.15rem}
     <label><span id="to">对方的语言</span><span class="menu"><select id="staff"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span></label>
   </div>
   <section id="rows"></section>
+  <p id="offlineHint"></p>
   <noscript>
     <style>.controls,#hint,#print{display:none}</style>
     <ol>
@@ -127,12 +175,28 @@ dialog button.action {margin-inline-start:auto;font-size:1.15rem}
       <li>可以给我一张回执吗？ Can I have a receipt?</li>
     </ol>
   </noscript>
-  <footer><bdi id="response">答复</bdi> / <bdi id="answer" lang="en">Reply</bdi></footer>
+  <footer class="paperOnly"><bdi id="response">答复</bdi> / <bdi id="answer" lang="en">Reply</bdi></footer>
+  <div class="paperOnly" id="notes"></div>
+  <div class="paperOnly paperNote" id="reminder"></div>
 </main>
+<section class="paperOnly" id="reverse" hidden></section>
 <dialog aria-labelledby="large">
-  <h2 id="large"></h2>
+  <h2 id="large" tabindex="-1" autofocus></h2>
   <p id="small"></p>
-  <button type="button" class="action" id="close"></button>
+  <div id="options">
+    <p id="staffPrompt"></p>
+    <div id="choices" role="group" aria-labelledby="staffPrompt"></div>
+  </div>
+  <div id="result" hidden>
+    <p id="selectedLabel"></p>
+    <p id="pickedReader" tabindex="-1" aria-describedby="pickedStaff"></p>
+    <p id="pickedStaff"></p>
+  </div>
+  <p id="paper"></p>
+  <div class="dialogButtons">
+    <button type="button" id="clear" hidden></button>
+    <button type="button" class="action" id="close"></button>
+  </div>
 </dialog>
 <script>
 "use strict";
@@ -140,32 +204,116 @@ const languages = {
   "zh-Hans": {
     name:"简体中文", title:"办事问询卡", hint:"选好两种语言，点一句话给工作人员看。",
     from:"我的语言", to:"对方的语言", swap:"交换语言", print:"打印", close:"返回", reply:"答复",
+    offline:"请对方点选或指出答复。返回后答复会清除。打印时，第二页是答复表。",
+    staffPrompt:"请工作人员点选或指出合适的答复。", selected:"已选答复", clear:"清除答复",
+    paper:"请把具体日期、地点或其他细节写在纸上。",
+    guide:"按问题编号找到答复，指给对方看。具体信息请写在第一页。",
+    reminder:"本卡仅供沟通。收件不代表批准，请保留正式回执。",
+    topics:["下一步","收件情况","截止时间","缺少的材料","办理方式","回执"],
+    replies:[
+      ["请提交表格。","请在这里等候。","请到另一个窗口。","您无需再做其他操作。"],
+      ["我们已收到您的材料。","我们尚未收到您的材料。","我们需要先核实。"],
+      ["有截止时间。","没有截止时间。","我们需要核实截止时间。"],
+      ["材料齐全。","还缺一些材料。","我们需要先核实。"],
+      ["可以，在这里办。","可以，在其他地点办。","只能在线办理。","我们需要先核实。"],
+      ["现在可以给您回执。","稍后才能提供回执。","我们无法开具回执。"]
+    ],
     lines:["我现在需要做什么？","您收到我的材料了吗？","请写下截止日期和时间。","还缺哪些材料？","我可以线下办理吗？","可以给我一张回执吗？"]
   },
   en: {
     name:"English", title:"Questions for staff", hint:"Choose two languages. Tap a question to show it to staff.",
     from:"My language", to:"Staff language", swap:"Swap languages", print:"Print", close:"Back", reply:"Reply",
+    offline:"Staff can tap a reply or point to it. Going back clears the selection. Print page 2 for replies.",
+    staffPrompt:"Please tap a reply or point to one that fits.", selected:"Selected reply", clear:"Clear reply",
+    paper:"Please write the date, location or other details on paper.",
+    guide:"Find the question number and point to a reply. Write details on page 1.",
+    reminder:"This sheet is for communication only. Receipt does not mean approval. Keep your official receipt.",
+    topics:["Next step","Delivery status","Deadline","Missing documents","How to apply","Receipt"],
+    replies:[
+      ["Please submit the form.","Please wait here.","Please go to another counter.","No further action is needed."],
+      ["We received your documents.","We have not received them.","We need to check first."],
+      ["There is a deadline.","There is no deadline.","We need to check the deadline."],
+      ["Nothing is missing.","Some documents are missing.","We need to check first."],
+      ["Yes, here.","Yes, at another location.","Online only.","We need to check first."],
+      ["We can give you a receipt now.","The receipt will be available later.","We cannot issue a receipt."]
+    ],
     lines:["What do I need to do now?","Have you received my documents?","Please write down the deadline, including the time.","Which documents are still missing?","Can I do this in person?","Can I have a receipt?"]
   },
   es: {
     name:"Español", title:"Preguntas para el personal", hint:"Elige dos idiomas. Toca una pregunta para mostrarla al personal.",
     from:"Mi idioma", to:"Idioma del personal", swap:"Intercambiar idiomas", print:"Imprimir", close:"Volver", reply:"Respuesta",
+    offline:"El personal puede tocar o señalar una respuesta. Al volver se borra la selección. Las respuestas se imprimen en la página 2.",
+    staffPrompt:"Toque o señale la respuesta adecuada.", selected:"Respuesta seleccionada", clear:"Borrar respuesta",
+    paper:"Por favor, anote la fecha, el lugar u otros detalles en papel.",
+    guide:"Busque el número de la pregunta y señale una respuesta. Anote los detalles en la página 1.",
+    reminder:"Esta hoja solo sirve para comunicarse. La recepción no implica aprobación. Conserve el comprobante oficial.",
+    topics:["Siguiente paso","Recepción de documentos","Fecha límite","Documentos que faltan","Cómo hacer el trámite","Comprobante"],
+    replies:[
+      ["Por favor, entregue el formulario.","Por favor, espere aquí.","Por favor, vaya a otra ventanilla.","No tiene que hacer nada más."],
+      ["Hemos recibido sus documentos.","No los hemos recibido.","Primero tenemos que comprobarlo."],
+      ["Hay una fecha límite.","No hay fecha límite.","Tenemos que comprobar la fecha límite."],
+      ["No falta nada.","Faltan algunos documentos.","Primero tenemos que comprobarlo."],
+      ["Sí, aquí.","Sí, en otro lugar.","Solo en línea.","Primero tenemos que comprobarlo."],
+      ["Ahora podemos darle un comprobante.","El comprobante estará disponible más tarde.","No podemos emitir un comprobante."]
+    ],
     lines:["¿Qué debo hacer ahora?","¿Han recibido mis documentos?","Por favor, anote la fecha y la hora límite.","¿Qué documentos faltan?","¿Puedo hacer este trámite en persona?","¿Me puede dar un comprobante de recepción?"]
   },
   fr: {
     name:"Français", title:"Questions à l’accueil", hint:"Choisissez deux langues. Touchez une question pour la montrer au personnel.",
     from:"Ma langue", to:"Langue du personnel", swap:"Inverser les langues", print:"Imprimer", close:"Retour", reply:"Réponse",
-    lines:["Que dois-je faire maintenant ?","Avez-vous reçu mes documents ?","Pouvez-vous noter la date et l’heure limites ?","Quels documents manquent encore ?","Puis-je faire cette démarche sur place ?","Puis-je avoir un accusé de réception ?"]
+    offline:"Le personnel peut toucher une réponse ou la montrer du doigt. Le retour efface le choix. Les réponses s’impriment en page 2.",
+    staffPrompt:"Touchez une réponse ou montrez-la du doigt.", selected:"Réponse sélectionnée", clear:"Effacer la réponse",
+    paper:"Merci de noter la date, le lieu ou les autres précisions sur papier.",
+    guide:"Repérez le numéro de la question et montrez la réponse du doigt. Notez les détails en page 1.",
+    reminder:"Cette fiche sert à communiquer. La réception ne vaut pas approbation. Gardez votre accusé de réception officiel.",
+    topics:["Prochaine étape","Réception des documents","Date limite","Documents manquants","Démarche","Accusé de réception"],
+    replies:[
+      ["Veuillez déposer le formulaire.","Veuillez patienter ici.","Veuillez aller à un autre guichet.","Vous n’avez plus rien à faire."],
+      ["Nous avons reçu vos documents.","Nous ne les avons pas reçus.","Nous devons d’abord vérifier."],
+      ["Il y a une date limite.","Il n’y a pas de date limite.","Nous devons vérifier la date limite."],
+      ["Il ne manque rien.","Il manque des documents.","Nous devons d’abord vérifier."],
+      ["Oui, ici.","Oui, à un autre endroit.","Uniquement en ligne.","Nous devons d’abord vérifier."],
+      ["L’accusé de réception est disponible.","Il sera disponible plus tard.","Nous ne pouvons pas en délivrer."]
+    ],
+    lines:["Que dois-je faire maintenant ?","Avez-vous reçu mes documents ?","Pouvez-vous noter la date et l’heure limites ?","Quels documents manquent encore ?","Puis-je faire cette démarche en personne ?","Puis-je avoir un accusé de réception ?"]
   },
   ar: {
     name:"العربية", title:"أسئلة للموظف", hint:"اختر لغتين واضغط على سؤال لعرضه على الموظف.",
     from:"لغتي", to:"لغة الموظف", swap:"تبديل اللغتين", print:"طباعة", close:"رجوع", reply:"الرد",
-    lines:["ماذا عليّ أن أفعل الآن؟","هل استلمتم مستنداتي؟","يرجى كتابة آخر موعد مع تحديد التاريخ والوقت.","ما المستندات التي لا تزال ناقصة؟","هل يمكنني إتمام هذه المعاملة حضوريًا؟","هل يمكنني الحصول على إيصال استلام؟"]
+    offline:"يمكن للموظف الضغط على رد أو الإشارة إليه. يُمسح الاختيار عند الرجوع. تُطبع الردود في الصفحة الثانية.",
+    staffPrompt:"يرجى الضغط على الرد المناسب أو الإشارة إليه.", selected:"الرد المحدد", clear:"مسح الرد",
+    paper:"يرجى كتابة التاريخ أو المكان أو التفاصيل الأخرى على ورقة.",
+    guide:"ابحث عن رقم السؤال وأشر إلى الرد المناسب. اكتب التفاصيل في الصفحة الأولى.",
+    reminder:"هذه الورقة للتواصل فقط. استلام المستندات لا يعني الموافقة. احتفظ بالإيصال الرسمي.",
+    topics:["الخطوة التالية","استلام المستندات","الموعد النهائي","المستندات الناقصة","طريقة إتمام المعاملة","إيصال الاستلام"],
+    replies:[
+      ["يرجى تقديم الاستمارة.","يرجى الانتظار هنا.","يرجى التوجه إلى شباك آخر.","لا يلزمك اتخاذ أي إجراء آخر."],
+      ["استلمنا مستنداتك.","لم نستلم مستنداتك.","علينا التحقق أولًا."],
+      ["هناك موعد نهائي.","لا يوجد موعد نهائي.","علينا التأكد من الموعد النهائي."],
+      ["لا توجد مستندات ناقصة.","بعض المستندات ناقصة.","علينا التحقق أولًا."],
+      ["نعم، هنا.","نعم، في مكان آخر.","عبر الإنترنت فقط.","علينا التحقق أولًا."],
+      ["يمكننا إعطاؤك إيصال استلام الآن.","سيتوفر إيصال الاستلام لاحقًا.","لا يمكننا إصدار إيصال استلام."]
+    ],
+    lines:["ماذا عليّ أن أفعل الآن؟","هل استلمتم مستنداتي؟","يرجى كتابة تاريخ الموعد النهائي ووقته.","ما المستندات التي لا تزال ناقصة؟","هل يمكنني إتمام هذه المعاملة حضوريًا؟","هل يمكنني الحصول على إيصال استلام؟"]
   },
   hi: {
     name:"हिन्दी", title:"कर्मचारी से पूछने के लिए सवाल", hint:"दो भाषाएँ चुनें। कर्मचारी को दिखाने के लिए किसी सवाल पर टैप करें।",
     from:"मेरी भाषा", to:"कर्मचारी की भाषा", swap:"भाषाएँ बदलें", print:"प्रिंट करें", close:"वापस जाएँ", reply:"जवाब",
-    lines:["मुझे अब क्या करना है?","क्या आपको मेरे दस्तावेज़ मिल गए हैं?","कृपया आख़िरी तारीख और समय लिख दें।","कौन से दस्तावेज़ अभी बाकी हैं?","क्या मैं यह काम यहाँ आकर करवा सकता या सकती हूँ?","क्या मुझे जमा करने की रसीद मिल सकती है?"]
+    offline:"कर्मचारी किसी जवाब पर टैप कर सकते हैं या उसकी ओर इशारा कर सकते हैं। वापस जाने पर चयन हट जाएगा। जवाब दूसरे पन्ने पर छपते हैं।",
+    staffPrompt:"सही जवाब पर टैप करें या उसकी ओर इशारा करें।", selected:"चुना हुआ जवाब", clear:"जवाब हटाएँ",
+    paper:"कृपया तारीख, जगह या बाकी जानकारी कागज़ पर लिख दें।",
+    guide:"सवाल का नंबर देखकर जवाब की ओर इशारा करें। बाकी जानकारी पहले पन्ने पर लिखें।",
+    reminder:"यह पन्ना सिर्फ़ बातचीत के लिए है। दस्तावेज़ मिलने का मतलब मंज़ूरी नहीं है। आधिकारिक रसीद सँभालकर रखें।",
+    topics:["अगला कदम","दस्तावेज़ मिले या नहीं","आख़िरी तारीख","बाकी दस्तावेज़","आवेदन का तरीका","रसीद"],
+    replies:[
+      ["कृपया फ़ॉर्म जमा करें।","कृपया यहीं इंतज़ार करें।","कृपया दूसरे काउंटर पर जाएँ।","आपको अब और कुछ करने की ज़रूरत नहीं है।"],
+      ["हमें आपके दस्तावेज़ मिल गए हैं।","हमें आपके दस्तावेज़ नहीं मिले हैं।","हमें पहले जाँच करनी होगी।"],
+      ["आख़िरी तारीख तय है।","कोई आख़िरी तारीख नहीं है।","हमें आख़िरी तारीख की जाँच करनी होगी।"],
+      ["कोई दस्तावेज़ जमा करना बाकी नहीं है।","कुछ दस्तावेज़ जमा करने बाकी हैं।","हमें पहले जाँच करनी होगी।"],
+      ["हाँ, यहीं।","हाँ, किसी दूसरी जगह पर।","सिर्फ़ ऑनलाइन।","हमें पहले जाँच करनी होगी।"],
+      ["हम आपको अभी रसीद दे सकते हैं।","रसीद बाद में मिलेगी।","हम रसीद जारी नहीं कर सकते।"]
+    ],
+    lines:["मुझे अब क्या करना है?","क्या आपको मेरे दस्तावेज़ मिल गए हैं?","कृपया आख़िरी तारीख और समय लिख दें।","कौन से दस्तावेज़ अभी जमा करने बाकी हैं?","क्या यह काम खुद आकर करवाया जा सकता है?","क्या मुझे दस्तावेज़ जमा करने की रसीद मिल सकती है?"]
   }
 };
 const byId = id => document.getElementById(id);
@@ -175,6 +323,12 @@ function setText(el, text, code) {
   el.lang = code;
   el.dir = code === "ar" ? "rtl" : "ltr";
 }
+function part(tag, text, code, style = "") {
+  const el = document.createElement(tag);
+  setText(el, text, code);
+  el.className = style;
+  return el;
+}
 for (const select of [mine, theirs]) {
   for (const [code, data] of Object.entries(languages)) {
     const opt = new Option(data.name,code);
@@ -183,10 +337,98 @@ for (const select of [mine, theirs]) {
     select.add(opt);
   }
 }
+function resetReply() {
+  byId("selectedLabel").textContent = "";
+  byId("pickedReader").textContent = "";
+  byId("pickedStaff").textContent = "";
+  byId("result").hidden = byId("clear").hidden = true;
+  byId("options").hidden = false;
+  dialog.scrollTop = 0;
+}
+function replyCode(i,j) {
+  return String(i+1).padStart(2,"0")+"ABCD"[j];
+}
 function show(i) {
-  setText(byId("large"),languages[theirs.value].lines[i],theirs.value);
-  setText(byId("small"),languages[mine.value].lines[i],mine.value);
+  const a = mine.value, b = theirs.value, left = languages[a], right = languages[b];
+  resetReply();
+  setText(byId("large"),right.lines[i],b);
+  setText(byId("small"),left.lines[i],a);
+  setText(byId("staffPrompt"),right.staffPrompt,b);
+  setText(byId("paper"),right.paper,b);
+  setText(byId("clear"),left.clear,a);
+  const choices = byId("choices");
+  choices.replaceChildren();
+  right.replies[i].forEach((reply,j) => {
+    const meaning = left.replies[i][j];
+    const button = document.createElement("button");
+    button.type = "button";
+    const code = replyCode(i,j);
+    button.append(part("bdi",code,"en","code"),part("span",reply,b,"primary"),part("span",meaning,a,"secondary"));
+    button.addEventListener("click", () => {
+      setText(byId("selectedLabel"),left.selected+" · ",a);
+      byId("selectedLabel").append(part("bdi",code,"en"));
+      setText(byId("pickedReader"),meaning,a);
+      setText(byId("pickedStaff"),reply,b);
+      byId("options").hidden = true;
+      byId("result").hidden = byId("clear").hidden = false;
+      byId("pickedReader").focus({preventScroll:true});
+      dialog.scrollTop = 0;
+      if (byId("result").getBoundingClientRect().bottom > dialog.getBoundingClientRect().bottom) {
+        byId("result").scrollIntoView({block:"nearest"});
+      }
+    });
+    choices.append(button);
+  });
   dialog.showModal();
+  byId("large").focus();
+}
+byId("clear").onclick = () => {
+  resetReply();
+  byId("large").focus();
+};
+dialog.addEventListener("close", () => {
+  if (!dialog.open) resetReply();
+});
+// Use the same language indices for the two printed columns and the dialog.
+function printLayout(a,b) {
+  const l = languages[a], r = languages[b];
+  setText(byId("translatedTitle"),r.title,b);
+  byId("translatedTitle").hidden = a === b;
+  const twin = (tag,x,y,style="") => {
+    const el = document.createElement(tag);
+    el.className = style;
+    el.append(part("bdi",x,a));
+    if (a !== b) el.append(" / ",part("bdi",y,b));
+    return el;
+  };
+  const pageName = n => {
+    const strip = document.createElement("div");
+    strip.className = "pairName";
+    strip.append(twin("div",l.name,r.name),part("bdi",n+" / 2","en"));
+    return strip;
+  };
+  byId("frontName").replaceChildren(...pageName(1).children);
+  const pair = (n,x,y,style="") => {
+    const row = document.createElement("div");
+    row.className = ("pair "+style).trim();
+    row.append(part("strong",n,"en"),part("span",x,a),part("span",y,b));
+    return row;
+  };
+  byId("notes").replaceChildren(...[0,2,3,4].map(i=>twin("div",l.topics[i],r.topics[i],"write")));
+  const reminder = byId("reminder");
+  reminder.replaceChildren(part("p",l.reminder,a));
+  if (a !== b) reminder.append(part("p",r.reminder,b));
+  const back = byId("reverse");
+  back.replaceChildren(pageName(2),twin("h2",l.reply,r.reply),part("p",r.guide,b,"guide"));
+  if (a !== b) back.append(part("p",l.guide,a,"guide"));
+  l.topics.forEach((topic,i) => {
+    const group = document.createElement("div");
+    group.className = "block";
+    group.append(pair(String(i+1).padStart(2,"0"),topic,r.topics[i],"topic"));
+    l.replies[i].forEach((line,j) => group.append(pair(replyCode(i,j),line,r.replies[i][j])));
+    back.append(group);
+  });
+  back.hidden = false;
 }
 function render() {
   const a = mine.value, b = theirs.value, left = languages[a], right = languages[b];
@@ -199,6 +441,8 @@ function render() {
   byId("swap").title = left.swap;
   setText(byId("response"),left.reply,a);
   setText(byId("answer"),right.reply,b);
+  setText(byId("offlineHint"),left.offline,a);
+  printLayout(a,b);
   const list = byId("rows");
   list.replaceChildren();
   left.lines.forEach((line,i) => {
@@ -226,6 +470,10 @@ byId("swap").onclick = () => {
   render();
 };
 byId("close").onclick = () => dialog.close();
+window.addEventListener("pagehide", () => {
+  if (dialog.open) dialog.close();
+  resetReply();
+});
 byId("print").onclick = () => window.print();
 render();
 </script>
